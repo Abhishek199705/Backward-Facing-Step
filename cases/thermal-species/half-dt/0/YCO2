@@ -1,0 +1,62 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      YCO2;
+}
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            localizedCO2Inlet;
+
+        code
+        #{
+            const vectorField& centres = this->patch().Cf();
+
+            scalarField Y(centres.size(), 0.0);
+
+            forAll(centres, i)
+            {
+                if
+                (
+                    centres[i].y() >= 0.0
+                 && centres[i].y() <= 0.005
+                )
+                {
+                    Y[i] = 0.10;
+                }
+            }
+
+            operator==(Y);
+        #};
+    }
+
+    outlet
+    {
+        type zeroGradient;
+    }
+
+    upperWall
+    {
+        type zeroGradient;
+    }
+
+    lowerWall
+    {
+        type zeroGradient;
+    }
+
+    frontAndBack
+    {
+        type empty;
+    }
+}

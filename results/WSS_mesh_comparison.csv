@@ -1,0 +1,4 @@
+mesh,iteration,wall_faces,horizontal_faces,reattachment_mm
+base,3000,250,180,194.46970186696038
+medium,4000,376,270,201.78764109964442
+fine,3623,500,360,201.5360103996448

@@ -1,0 +1,25 @@
+# OpenFOAM generated meshes
+**/constant/polyMesh/
+
+# OpenFOAM generated build files
+**/Make/linux*/
+build/
+lnInclude/
+
+# Simulation outputs
+**/postProcessing/
+**/processor*/
+**/VTK/
+**/logs/
+**/log.*
+**/*.foam
+
+# Generated time directories (keep 0/)
+**/[1-9]*/
+**/[1-9]*.[0-9]*/
+
+# System and temporary files
+.DS_Store
+*.bak
+*.swp
+*~
