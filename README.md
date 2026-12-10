@@ -2,8 +2,7 @@
 
 Turbulent airflow over a backward-facing step, a mesh sensitivity check, and a custom solver for transient temperature and CO2 transport. I took up this project to try modifying solvers and found the one way coupling to be a good starting point.
 
-Software: OpenFOAM Foundation v6 (`simpleFoam`, k-omega SST, finite volume). The scalar solver, `thermalSpeciesTransportFoam`, is my own C++ code.
-
+Software: OpenFOAM Foundation v6 (`simpleFoam`, k-omega SST, finite volume). The scalar solver, `thermalSpeciesTransportFoam`, is the modified solver.
 ## Airflow and meshes
 
 Steady, incompressible flow with an inlet velocity of 10 m/s. I ran three meshes (base, medium, fine), all generated with `blockMesh`.
